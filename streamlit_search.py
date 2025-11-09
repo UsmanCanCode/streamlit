@@ -94,6 +94,7 @@ def trigger_download_confirmation():
     """Sets a flag in session state to show a toast in the next rerun."""
     st.session_state.download_triggered = True
 
+
 @st.fragment
 def download_result():
     """Allows user to download the results"""
@@ -113,6 +114,7 @@ def download_result():
             "File download initiated successfully! Check your browser's download folder.",
             icon="✅")
         st.session_state.download_triggered = False  # Reset flag immediately after showing the toast
+
 
 # --- Search Functionality ---
 def perform_search(query):
@@ -144,7 +146,8 @@ def perform_search(query):
             f'{st.session_state.search_query_key}')
         time.sleep(10)
         search_hits = \
-        util.semantic_search(query_embedding, corpus_embeddings, top_k=5)[0]
+            util.semantic_search(query_embedding, corpus_embeddings, top_k=5)[
+                0]
 
     end_time = time.time()
     duration = end_time - start_time
@@ -216,7 +219,6 @@ if st.session_state.last_results or st.session_state.last_query:
             st.subheader("Search Results")
         with col2:
             download_result()
-
 
         # --- Display Results ---
         for result in results_list:
